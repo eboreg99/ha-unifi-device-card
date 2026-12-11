@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>UniFi Device Card – Demo</title>
+    <style>
+      body {
+        font-family: Roboto, "Segoe UI", Arial, sans-serif;
+        font-size: 14px;
+        background: #f2f2f2;
+        color: #212121;
+        margin: 24px;
+        --secondary-text-color: #616161;
+        --primary-color: #03a9f4;
+        --divider-color: #d0d0d0;
+        --secondary-background-color: #e5e5e5;
+      }
+      body.dark {
+        background: #111;
+        color: #e1e1e1;
+        --secondary-text-color: #9b9b9b;
+        --divider-color: #444;
+        --secondary-background-color: #2b2b2b;
+        --ha-card-background: #1c1c1c;
+      }
+      #cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 340px);
+        gap: 16px;
+      }
+      ha-card {
+        display: block;
+        background: var(--ha-card-background, #fff);
+        border-radius: 12px;
+        border: 1px solid var(--divider-color);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cards"></div>
+    <script>
+      if (new URLSearchParams(location.search).get("theme") === "dark") document.body.classList.add("dark");
+    </script>
+    <script type="module" src="./dist/demo.js"></script>
+  </body>
+</html>
