@@ -8,14 +8,14 @@ import { createMockHass } from "./fixtures";
 
 describe("formatUptime", () => {
   it("formats like the sketch", () => {
-    expect(formatUptime(2 * 604800 + 3 * 86400 + 18 * 3600 + 24 * 60 + 1)).toBe("2w 3d 18h 24m 01s");
-    expect(formatUptime(3 * 86400 + 18 * 3600 + 24 * 60 + 1)).toBe("3d 18h 24m 01s");
+    expect(formatUptime(2 * 604800 + 3 * 86400 + 18 * 3600 + 24 * 60 + 1)).toBe("2w 3d 18h 24m");
+    expect(formatUptime(3 * 86400 + 18 * 3600 + 24 * 60 + 59)).toBe("3d 18h 24m");
   });
 
   it("keeps inner zero units and skips leading ones", () => {
-    expect(formatUptime(604800 + 5)).toBe("1w 0d 0h 0m 05s");
-    expect(formatUptime(65)).toBe("1m 05s");
-    expect(formatUptime(0)).toBe("00s");
+    expect(formatUptime(604800 + 5)).toBe("1w 0d 0h 0m");
+    expect(formatUptime(65)).toBe("1m");
+    expect(formatUptime(0)).toBe("0m");
   });
 });
 

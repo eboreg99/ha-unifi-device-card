@@ -110,7 +110,8 @@ export class UnifiDeviceCard extends LitElement {
 
   connectedCallback(): void {
     super.connectedCallback();
-    this._timer = window.setInterval(() => (this._now = Date.now()), 1000);
+    // Minute precision: a tick every 15 s keeps the display at most 15 s behind.
+    this._timer = window.setInterval(() => (this._now = Date.now()), 15000);
   }
 
   disconnectedCallback(): void {
@@ -120,7 +121,7 @@ export class UnifiDeviceCard extends LitElement {
   }
 
   protected shouldUpdate(changed: PropertyValues): boolean {
-    // Only the uptime ticks every second; skip the tick when nothing shows it.
+    // Only the uptime ticks; skip the tick when nothing shows it.
     if (changed.size === 1 && changed.has("_now")) {
       return Boolean(this.hass && this._config && this._config.show_uptime !== false);
     }
