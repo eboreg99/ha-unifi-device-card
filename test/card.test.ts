@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { detectDeviceType, deviceTypeFromModel } from "../src/device-type";
 import { discoverEntities, unifiDeviceIds } from "../src/discovery";
 import { formatUptime, uptimeSeconds } from "../src/format";
+import { poeSummary } from "../src/poe";
 import { createMockHass } from "./fixtures";
 
 describe("formatUptime", () => {
@@ -86,5 +87,24 @@ describe("discoverEntities", () => {
 
   it("lists top-level UniFi devices", () => {
     expect(unifiDeviceIds(hass).sort()).toEqual(["ap", "sw", "udm"]);
+  });
+});
+
+describe("poeSummary", () => {
+  const hass = createMockHass();
+  const stateOf = (id: string) => hass.states[id]?.state;
+
+  it("counts powered ports and sums watts", () => {
+    // Switch fixture: 2.1 W, 0 W, 2.9 W, 0 W
+    expect(poeSummary(discoverEntities(hass, "sw"), stateOf)).toEqual({ ports: 4, active: 2, watts: 5 });
+  });
+
+  it("falls back to PoE switches when power sensors are disabled", () => {
+    const e = { ...discoverEntities(hass, "sw"), poe_power: [] };
+    expect(poeSummary(e, stateOf)).toEqual({ ports: 4, active: 4 });
+  });
+
+  it("returns nothing without PoE", () => {
+    expect(poeSummary(discoverEntities(hass, "ap"), stateOf)).toBeUndefined();
   });
 });
