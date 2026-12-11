@@ -11,7 +11,7 @@ Pick a UniFi device and the card finds its entities on its own. Each group only 
 | Header | Name, model code, device type | device registry |
 | Connection | State and client count | `sensor.*_state`, `sensor.*_clients` |
 | Uptime | Live uptime (`2w 3d 18h 24m 01s`) and a Restart action | `sensor.*_uptime`, `button.*_restart` |
-| PoE | Number of PoE ports and total power | port `sensor.*_poe_power`, `switch.*_poe` |
+| PoE | Powered / PoE-capable ports and total power, e.g. `PoE (1/3 Ports): 20 W` | port `sensor.*_poe_power`, `switch.*_poe` |
 | Latency | WAN latency (Cloudflare preferred, then Google, Microsoft) | `sensor.*_wan_latency` |
 | System | CPU and memory usage | `sensor.*_cpu_utilization`, `sensor.*_memory_utilization` |
 | LED | LED on/off toggle | `light.*_led` |

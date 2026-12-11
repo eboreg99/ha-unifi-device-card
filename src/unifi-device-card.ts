@@ -5,6 +5,7 @@ import { DEVICE_ICONS, detectDeviceType } from "./device-type";
 import { discoverEntities, unifiDeviceIds } from "./discovery";
 import { formatNumber, formatUptime, toNumber, uptimeSeconds } from "./format";
 import { plural, strings } from "./localize";
+import { poeSummary } from "./poe";
 import { cardStyles } from "./styles";
 import type {
   DeviceEntities,
@@ -228,18 +229,19 @@ export class UnifiDeviceCard extends LitElement {
   }
 
   private _renderPoe(entities: DeviceEntities) {
-    const ports = Math.max(entities.poe_power.length, entities.poe_switches.length);
-    if (!ports) return nothing;
+    const poe = poeSummary(entities, (id) => this._state(id));
+    if (!poe) return nothing;
     const t = strings(this._lang);
-    const watts = entities.poe_power
-      .map((id) => toNumber(this._state(id)))
-      .filter((v): v is number => v !== undefined);
-    const label = plural({ one: t.poe_one, other: t.poe_other }, ports, formatNumber(ports, this._lang));
+    const label = plural(
+      { one: t.poe_one, other: t.poe_other },
+      poe.ports,
+      `${formatNumber(poe.active, this._lang)}/${formatNumber(poe.ports, this._lang)}`,
+    );
     return html`
       <div class="row">
         <span class="item">
-          ${label}${watts.length
-            ? html`: <span class="value">${formatNumber(sum(watts), this._lang, 1)} W</span>`
+          ${label}${poe.watts !== undefined
+            ? html`: <span class="value">${formatNumber(poe.watts, this._lang, 1)} W</span>`
             : nothing}
         </span>
       </div>
@@ -324,8 +326,6 @@ export class UnifiDeviceCard extends LitElement {
     window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
   };
 }
-
-const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
 if (!customElements.get(CARD_TYPE)) {
   customElements.define(CARD_TYPE, UnifiDeviceCard);
