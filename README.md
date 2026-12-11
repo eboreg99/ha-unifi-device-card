@@ -9,7 +9,7 @@ Pick a UniFi device and the card finds its entities on its own. Each group only 
 | Group | Shows | Entities used |
 | --- | --- | --- |
 | Header | Name, model code, device type | device registry |
-| Connection | State and client count | `sensor.*_state`, `sensor.*_clients` |
+| Connection | State and client count; for WLANs the enabled state, read-only | `sensor.*_state`, `sensor.*_clients`, WLAN `switch` |
 | QR code | Link that opens the WLAN QR code (WLANs only) | `image.*_qr_code` |
 | Uptime | Uptime to the minute (`2w 3d 18h 24m`) and a Restart action | `sensor.*_uptime`, `button.*_restart` |
 | PoE | Powered / PoE-capable ports and total power, e.g. `PoE (1/3 Ports): 20 W` | port `sensor.*_poe_power`, `switch.*_poe` |

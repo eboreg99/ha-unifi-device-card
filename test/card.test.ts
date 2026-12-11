@@ -87,7 +87,11 @@ describe("discoverEntities", () => {
 
   it("finds WLAN clients and QR code, but no restart or toggle", () => {
     const e = discoverEntities(hass, "wlan");
-    expect(e).toMatchObject({ clients: "sensor.vaelgard_clients", qr_code: "image.vaelgard_qr_code" });
+    expect(e).toMatchObject({
+      clients: "sensor.vaelgard_clients",
+      qr_code: "image.vaelgard_qr_code",
+      wlan_enabled: "switch.vaelgard",
+    });
     expect(e.restart).toBeUndefined();
     expect(e.led).toBeUndefined();
     expect(detectDeviceType("UniFi WLAN", e)).toBe("wlan");

@@ -76,6 +76,8 @@ export function discoverEntities(
         if (!key && (deviceClass === "restart" || id.endsWith("_restart"))) found.restart ??= id;
       } else if (domain === "light") {
         if (key === "led_control") found.led ??= id;
+      } else if (domain === "switch") {
+        if (key === "wlan_control") found.wlan_enabled ??= id;
       } else if (domain === "image") {
         if (key === "wlan_qr_code") found.qr_code ??= id;
       }
