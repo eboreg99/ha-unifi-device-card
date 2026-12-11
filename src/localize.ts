@@ -13,6 +13,7 @@ type Strings = {
   cpu: string;
   memory: string;
   led: string;
+  qr_code: string;
   no_device: string;
   device_not_found: string;
   editor: Record<string, string>;
@@ -24,6 +25,7 @@ const de: Strings = {
     gateway: "Gateway",
     access_point: "Access Point",
     switch: "Switch",
+    wlan: "WLAN",
     other: "UniFi-Gerät",
   },
   state: {
@@ -52,6 +54,7 @@ const de: Strings = {
   cpu: "CPU",
   memory: "Speicher",
   led: "LED",
+  qr_code: "QR-Code anzeigen",
   no_device: "Bitte ein UniFi-Gerät auswählen.",
   device_not_found: "UniFi-Gerät nicht gefunden.",
   editor: {
@@ -65,6 +68,7 @@ const de: Strings = {
     show_latency: "Latenz anzeigen",
     show_system: "System anzeigen",
     show_led: "LED-Schalter anzeigen",
+    show_qr_code: "WLAN-QR-Code anzeigen",
     confirm_restart: "Neustart bestätigen lassen",
   },
 };
@@ -75,6 +79,7 @@ const en: Strings = {
     gateway: "Gateway",
     access_point: "Access Point",
     switch: "Switch",
+    wlan: "WLAN",
     other: "UniFi device",
   },
   state: {
@@ -103,6 +108,7 @@ const en: Strings = {
   cpu: "CPU",
   memory: "Memory",
   led: "LED",
+  qr_code: "Show QR code",
   no_device: "Please select a UniFi device.",
   device_not_found: "UniFi device not found.",
   editor: {
@@ -116,6 +122,7 @@ const en: Strings = {
     show_latency: "Show latency",
     show_system: "Show system",
     show_led: "Show LED switch",
+    show_qr_code: "Show WLAN QR code",
     confirm_restart: "Confirm restart",
   },
 };

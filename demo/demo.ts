@@ -11,6 +11,7 @@ const configs = [
   { type: "custom:unifi-device-card", device_id: "udm" },
   { type: "custom:unifi-device-card", device_id: "ap" },
   { type: "custom:unifi-device-card", device_id: "sw" },
+  { type: "custom:unifi-device-card", device_id: "wlan" },
 ];
 
 const root = document.getElementById("cards")!;

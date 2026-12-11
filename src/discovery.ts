@@ -62,7 +62,7 @@ export function discoverEntities(
 
       if (domain === "sensor") {
         if (key === "device_state") found.state ??= id;
-        else if (key === "device_clients") found.clients ??= id;
+        else if (key === "device_clients" || key === "wlan_clients") found.clients ??= id;
         else if (key === "device_cpu_utilization") found.cpu ??= id;
         else if (key === "device_memory_utilization") found.memory ??= id;
         else if (key === "wan_latency") found.latency.push(id);
@@ -76,6 +76,8 @@ export function discoverEntities(
         if (!key && (deviceClass === "restart" || id.endsWith("_restart"))) found.restart ??= id;
       } else if (domain === "light") {
         if (key === "led_control") found.led ??= id;
+      } else if (domain === "image") {
+        if (key === "wlan_qr_code") found.qr_code ??= id;
       }
     }
 
@@ -100,6 +102,7 @@ export function discoverEntities(
   if (overrides.cpu) found.cpu = overrides.cpu;
   if (overrides.memory) found.memory = overrides.memory;
   if (overrides.led) found.led = overrides.led;
+  if (overrides.qr_code) found.qr_code = overrides.qr_code;
   if (overrides.latency) found.latency = [overrides.latency];
 
   return found;

@@ -85,6 +85,14 @@ describe("discoverEntities", () => {
     expect(e.latency).toEqual(["sensor.custom"]);
   });
 
+  it("finds WLAN clients and QR code, but no restart or toggle", () => {
+    const e = discoverEntities(hass, "wlan");
+    expect(e).toMatchObject({ clients: "sensor.vaelgard_clients", qr_code: "image.vaelgard_qr_code" });
+    expect(e.restart).toBeUndefined();
+    expect(e.led).toBeUndefined();
+    expect(detectDeviceType("UniFi WLAN", e)).toBe("wlan");
+  });
+
   it("lists top-level UniFi devices", () => {
     expect(unifiDeviceIds(hass).sort()).toEqual(["ap", "sw", "udm"]);
   });
