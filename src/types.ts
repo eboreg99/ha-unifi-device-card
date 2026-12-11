@@ -73,6 +73,8 @@ export interface DeviceEntities {
   led?: string;
   /** WLAN QR code image (WLAN service devices). */
   qr_code?: string;
+  /** WLAN on/off switch, shown read-only as status. */
+  wlan_enabled?: string;
 }
 
 /** Entity slots that can be overridden in the card configuration. */

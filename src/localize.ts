@@ -14,6 +14,8 @@ type Strings = {
   memory: string;
   led: string;
   qr_code: string;
+  wlan_on: string;
+  wlan_off: string;
   no_device: string;
   device_not_found: string;
   editor: Record<string, string>;
@@ -55,6 +57,8 @@ const de: Strings = {
   memory: "Speicher",
   led: "LED",
   qr_code: "QR-Code anzeigen",
+  wlan_on: "Aktiviert",
+  wlan_off: "Deaktiviert",
   no_device: "Bitte ein UniFi-Gerät auswählen.",
   device_not_found: "UniFi-Gerät nicht gefunden.",
   editor: {
@@ -109,6 +113,8 @@ const en: Strings = {
   memory: "Memory",
   led: "LED",
   qr_code: "Show QR code",
+  wlan_on: "Enabled",
+  wlan_off: "Disabled",
   no_device: "Please select a UniFi device.",
   device_not_found: "UniFi device not found.",
   editor: {

@@ -162,7 +162,9 @@ export class UnifiDeviceCard extends LitElement {
       .filter(Boolean)
       .join(", ");
     const deviceState = this._state(entities.state);
-    const offline = entities.state !== undefined && deviceState !== "connected";
+    const offline =
+      (entities.state !== undefined && deviceState !== "connected") ||
+      (entities.state === undefined && entities.wlan_enabled !== undefined && this._state(entities.wlan_enabled) !== "on");
 
     return html`
       <ha-card>
@@ -187,9 +189,10 @@ export class UnifiDeviceCard extends LitElement {
   }
 
   private _renderConnection(entities: DeviceEntities, deviceState: string | undefined) {
-    if (!entities.state && !entities.clients) return nothing;
+    if (!entities.state && !entities.clients && !entities.wlan_enabled) return nothing;
     const t = strings(this._lang);
     const clients = toNumber(this._state(entities.clients));
+    const wlanState = this._state(entities.wlan_enabled);
     const dotClass =
       deviceState === "connected" ? "connected" : TRANSITION_STATES.has(deviceState ?? "") ? "transition" : "";
     return html`
@@ -197,6 +200,15 @@ export class UnifiDeviceCard extends LitElement {
         ${entities.state
           ? html`<span class="item"
               ><span class="dot ${dotClass}"></span>${t.state[deviceState ?? "unknown"] ?? deviceState}</span
+            >`
+          : nothing}
+        ${entities.wlan_enabled && !entities.state
+          ? html`<span class="item"
+              ><span class="dot ${wlanState === "on" ? "connected" : ""}"></span>${wlanState === "on"
+                ? t.wlan_on
+                : wlanState === "off"
+                  ? t.wlan_off
+                  : (t.state[wlanState ?? "unknown"] ?? wlanState)}</span
             >`
           : nothing}
         ${clients !== undefined
