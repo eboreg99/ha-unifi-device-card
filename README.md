@@ -61,7 +61,7 @@ npm test           # unit tests
 npm run demo       # then serve demo/ (e.g. python3 -m http.server -d demo) for a mocked preview
 ```
 
-Releases: publishing a GitHub release builds the card and attaches `unifi-device-card.js`, which HACS installs.
+Commit the rebuilt `dist/unifi-device-card.js` with your changes (CI checks it is current). Publishing a GitHub release also attaches the file to the release, which HACS prefers.
 
 ## License
 
