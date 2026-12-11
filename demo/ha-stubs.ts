@@ -1,11 +1,12 @@
 // Tiny stand-ins for the Home Assistant elements the card uses, for the demo only.
-import { mdiAccessPoint, mdiLan, mdiRouterNetwork, mdiSwitch } from "@mdi/js";
+import { mdiAccessPoint, mdiLan, mdiRouterNetwork, mdiSwitch, mdiWifi } from "@mdi/js";
 
 const PATHS: Record<string, string> = {
   "mdi:router-network": mdiRouterNetwork,
   "mdi:access-point": mdiAccessPoint,
   "mdi:switch": mdiSwitch,
   "mdi:lan": mdiLan,
+  "mdi:wifi": mdiWifi,
 };
 
 class HaIcon extends HTMLElement {

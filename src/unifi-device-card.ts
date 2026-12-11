@@ -19,7 +19,7 @@ const CARD_TYPE = "unifi-device-card";
 const VERSION = "0.1.0";
 const CONFIRM_TIMEOUT_MS = 4000;
 const TRANSITION_STATES = new Set(["pending", "upgrading", "provisioning", "adopting", "heartbeat_missed"]);
-const DEVICE_TYPES: DeviceType[] = ["udm", "gateway", "access_point", "switch", "other"];
+const DEVICE_TYPES: DeviceType[] = ["udm", "gateway", "access_point", "switch", "wlan", "other"];
 
 const isAvailable = (s: string | undefined) => s !== undefined && s !== "unavailable" && s !== "unknown";
 
@@ -60,6 +60,7 @@ export class UnifiDeviceCard extends LitElement {
       show_latency: true,
       show_system: true,
       show_led: true,
+      show_qr_code: true,
       confirm_restart: true,
     };
   }
@@ -73,6 +74,7 @@ export class UnifiDeviceCard extends LitElement {
       "show_latency",
       "show_system",
       "show_led",
+      "show_qr_code",
       "confirm_restart",
     ];
     return {
@@ -154,7 +156,11 @@ export class UnifiDeviceCard extends LitElement {
     const entities = discoverEntities(this.hass, config.device_id, config.entities);
     const type = config.device_type ?? detectDeviceType(device?.model, entities);
     const name = config.name ?? device?.name_by_user ?? device?.name ?? "UniFi";
-    const subtitle = [device?.model, t.device_type[type]].filter(Boolean).join(", ");
+    const typeLabel = t.device_type[type];
+    // WLANs have the model "UniFi WLAN"; don't repeat "WLAN" after it.
+    const subtitle = [device?.model, type === "wlan" && device?.model?.includes(typeLabel) ? undefined : typeLabel]
+      .filter(Boolean)
+      .join(", ");
     const deviceState = this._state(entities.state);
     const offline = entities.state !== undefined && deviceState !== "connected";
 
@@ -170,6 +176,7 @@ export class UnifiDeviceCard extends LitElement {
           </div>
         </div>
         ${config.show_connection !== false ? this._renderConnection(entities, deviceState) : nothing}
+        ${config.show_qr_code !== false ? this._renderQrCode(entities) : nothing}
         ${config.show_uptime !== false ? this._renderUptime(entities, offline) : nothing}
         ${config.show_poe !== false ? this._renderPoe(entities) : nothing}
         ${config.show_latency !== false ? this._renderLatency(entities) : nothing}
@@ -201,6 +208,22 @@ export class UnifiDeviceCard extends LitElement {
               )}</span
             >`
           : nothing}
+      </div>
+    `;
+  }
+
+  private _renderQrCode(entities: DeviceEntities) {
+    if (!entities.qr_code) return nothing;
+    const t = strings(this._lang);
+    return html`
+      <div class="row">
+        <button
+          class="link"
+          ?disabled=${this._state(entities.qr_code) === "unavailable"}
+          @click=${() => this._moreInfo(entities.qr_code!)}
+        >
+          ${t.qr_code}
+        </button>
       </div>
     `;
   }
@@ -319,6 +342,11 @@ export class UnifiDeviceCard extends LitElement {
   private _toggleLed(entityId: string) {
     const domain = entityId.split(".", 1)[0];
     this.hass?.callService(domain === "switch" ? "switch" : "light", "toggle", { entity_id: entityId });
+  }
+
+  /** Opens Home Assistant's more-info dialog, which shows the QR code image. */
+  private _moreInfo(entityId: string) {
+    this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId }, bubbles: true, composed: true }));
   }
 
   private _openDevice = () => {

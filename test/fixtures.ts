@@ -86,6 +86,13 @@ export function createMockHass(now = Date.now(), language = "de"): HomeAssistant
     entity(`switch.eg_switch_port_${i}_poe`, `sw_port_${i}`, "on", { key: "poe_port_control" });
   }
 
+  // WLAN (service device)
+  device("wlan", "Vaelgard", "UniFi WLAN");
+  entity("sensor.vaelgard_clients", "wlan", "17", { key: "wlan_clients" });
+  entity("image.vaelgard_qr_code", "wlan", "2026-12-11T08:41:47+00:00", { key: "wlan_qr_code" });
+  entity("switch.vaelgard", "wlan", "on", { key: "wlan_control" });
+  entity("button.vaelgard_regenerate_password", "wlan", "unknown", { key: "wlan_regenerate_password" });
+
   const calls: unknown[][] = [];
   return {
     states,

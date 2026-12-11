@@ -54,7 +54,7 @@ export interface HomeAssistant {
 }
 
 /** Device categories the card distinguishes. */
-export type DeviceType = "udm" | "gateway" | "access_point" | "switch" | "other";
+export type DeviceType = "udm" | "gateway" | "access_point" | "switch" | "wlan" | "other";
 
 /** Which entity fills which slot of the card. */
 export interface DeviceEntities {
@@ -71,6 +71,8 @@ export interface DeviceEntities {
   memory?: string;
   temperature?: string;
   led?: string;
+  /** WLAN QR code image (WLAN service devices). */
+  qr_code?: string;
 }
 
 /** Entity slots that can be overridden in the card configuration. */
@@ -83,6 +85,7 @@ export type EntityOverrides = Partial<{
   cpu: string;
   memory: string;
   led: string;
+  qr_code: string;
 }>;
 
 export interface UnifiDeviceCardConfig {
@@ -97,6 +100,7 @@ export interface UnifiDeviceCardConfig {
   show_latency?: boolean;
   show_system?: boolean;
   show_led?: boolean;
+  show_qr_code?: boolean;
   /** Ask for a second tap before restarting the device (default: true). */
   confirm_restart?: boolean;
   entities?: EntityOverrides;

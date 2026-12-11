@@ -5,6 +5,8 @@ import type { DeviceEntities, DeviceType } from "./types";
  * "UAP6MP", "USL8LP") as the device model. The code tells us the family.
  */
 const MODEL_PATTERNS: [RegExp, DeviceType][] = [
+  // WLANs are service devices with the model "UniFi WLAN".
+  [/^UniFiWLAN$/i, "wlan"],
   [/^(UDM|UDR|UDW)/i, "udm"],
   [/^(UCG|UXG|USG|UGW|EFG|UXBSDM)/i, "gateway"],
   [/^(USW|USL|USM|USF|USC|US[0-9]|USAGG|USXG|USPM|USPRP|USE|ECS)/i, "switch"],
@@ -21,6 +23,7 @@ export function deviceTypeFromModel(model: string | null | undefined): DeviceTyp
 export function detectDeviceType(model: string | null | undefined, entities: DeviceEntities): DeviceType {
   const fromModel = deviceTypeFromModel(model);
   if (fromModel) return fromModel;
+  if (entities.qr_code) return "wlan";
   if (entities.latency.length) return "gateway";
   if (entities.led) return "access_point";
   if (entities.poe_power.length || entities.poe_switches.length) return "switch";
@@ -32,5 +35,6 @@ export const DEVICE_ICONS: Record<DeviceType, string> = {
   gateway: "mdi:router-network",
   access_point: "mdi:access-point",
   switch: "mdi:switch",
+  wlan: "mdi:wifi",
   other: "mdi:lan",
 };
